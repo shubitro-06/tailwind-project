@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+* {
+    font-inter: "Inter", sans-serif;
+}
+
+@theme {
+    --breakpoint-*: initial;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1170px;
+    --breakpoint-xxl: 1320px;
+    --font-inter: "Inter", sans-serif;
+}
+
+@utility container {
+    margin-inline: auto;
+    padding-inline: 2rem;
+}
+
+@layer components{
+    .btn{
+        @apply bg-white text-black px-21 py-4 lg:px-12.5 lg:py-5 rounded-[40px] font-bold text-[18px] cursor-pointer hover:bg-transparent
+        hover:text-white hover:border-4 ease-linear duration-100 delay-100
+
+    }
+}
+
+@layer base {
+    h2{
+        @apply lg:text-[50px] font-bold text-center text-[40px]
+    }
+}
+
+
+.pulse{
+    width: 100px;
+    height: 100px;
+    background: #ffffff;
+    border-radius: 50%;
+    line-height: 100px;
+    animation: animate-pulse 3s linear infinite;
+    cursor: pointer
+}
+@keyframes animate-pulse{
+    0%{
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7),  0 0 0 0 rgba(0, 0, 0, 0.7);
+    }
+    40%{
+        box-shadow: 0 0 0 50px rgba(255,109,74,0.0),  0 0 0 0 rgba(255, 255, 255, 0.7);
+    }
+    80%{
+        box-shadow: 0 0 0 50px rgba(255,109,74,0.0),  0 0 0 30px rgba(255,109,74,0);
+    }
+    100%{
+        box-shadow: 0 0 0 0 rgba(255,109,74,0.0),  0 0 0 30px rgba(255,109,74,0);
+    }
+    
+}
+
+@layer components{
+    .heading-p{
+        @apply lg:w-[820px] text-xl text-center mx-auto mt-4 lg:mt-0
+    }
+}
+
+@layer utilities {
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+    color: gray;
+  }}
+
+ 
+@layer base {
+    input{
+        @apply border-2 lg:w-[530px] h-17 rounded-[40px] ps-7.5 w-[280px]
+    }
+}
+
+footer{ 
+    background-color: #191919;
+}
+
+@layer components{
+    .lst{
+        @apply text-[18px] pb-6
+    }
+}
+
+@layer utilities {
+  .pt-7 {
+    border-top: 2px solid gray;
+  }
+}
